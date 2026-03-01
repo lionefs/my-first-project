@@ -1,0 +1,494 @@
+
+/* main */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+body{
+    margin: 0;
+    padding: 0;
+    color: white;
+    background-color: #0b0b15;
+    font-family: 'Montserrat', sans-serif;
+}
+.background{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, #0b0b15, #090a0f);
+}
+h1, h2, h3, .logo{
+    font-family: 'Cinzel', serif;
+}
+
+/* header and sidebar */
+.main-header{
+    top: 0;
+    left: 0;
+    width: 100%;
+    position: fixed;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: rgba(11, 11, 21, 0.9);
+}
+.logo{
+    font-size: 28px;
+    font-weight: 700;
+    color: #d0b133;
+}
+.menu{
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 25px;
+    transition: 0.3s;
+}
+.menu:hover{
+    transform: translate(-10px, 0);
+    filter: brightness(1.3);
+}
+.bar{
+    height: 5px;
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+    background-color: #d0b133;
+}
+.menu.active .bar:nth-child(1){
+    transform: rotate(45deg) translateY(10px);
+}
+.menu.active .bar:nth-child(2){
+    opacity: 0;
+}
+.menu.active .bar:nth-child(3){
+    transform: rotate(-45deg) translateY(-10px);
+}
+.sidebar{
+    position: fixed;
+    height: 100vh;
+    width: 300px;
+    top: 0;
+    right: -310px;
+    padding-top: 120px;
+    transition: 0.3s ease-in-out;
+    z-index: 100;
+    border-left: 1px solid rgba(208, 177, 51, 0.5);
+    background-color: rgba(11, 11, 21, 0.9);
+}
+.sidebar a{
+    text-decoration: none;
+    color: #e0e0e0;
+    font-size: 20px;
+    display: block;
+    transition: 0.3s;
+    font-family: 'Cinzel', serif;
+    padding: 15px 40px;
+}
+.sidebar a:hover{
+    padding-left: 50px;
+    background-color: #d0b133;
+}
+.sidebar.active{
+    right: 0;
+}
+.sidebar ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar li{
+    padding: 15px 20px;
+    text-align: center;
+}
+.overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 50;
+}
+.overlay.active{
+    display: block;
+}
+
+/*home section */
+.home-section{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    background-image: linear-gradient(rgba(11,11,21,0.6)), url('images/stars-banner3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.home-content h1{
+    font-size: 40px;
+    margin-bottom: 10px;
+    color: #d0b133;
+    text-shadow: 0 0 10px #d0b133
+}
+.home-content h2{
+    margin-bottom: 40px;
+    color: #cccccc;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 16px;
+}
+.date-list{
+    padding: 0;
+    margin: 0 auto;
+    max-width: 600px;
+}
+.date-list h3{
+    color: #cccccc;
+    font-size: 16px;
+    letter-spacing: 3px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+.select{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+.mystic-select{
+    background-color: rgba(11, 11, 21, 0.8);
+    color: #d0b133;
+    border: 2px solid #d0b133;
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    outline: none;
+    width: 140px;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+.mystic-select:hover{
+    box-shadow: 0 0 15px rgba(242, 207, 65, 0.4);
+    border-color: #ffd700;
+    background-color: rgba(208, 177, 51, 0.1);
+}
+.mystic-select option{
+    background-color: white;
+    padding: 10px;
+    font-weight: normal;
+}
+.main-btn{
+    padding: 15px 40px;
+    font-size: 17px;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+    color: #0b0b15;
+    background-color: #d0b133;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(231, 206, 69, 0.5);
+}
+.main-btn:hover{
+    background-color: #bfa229;
+    box-shadow: 0 0 20px rgba(231, 206, 69, 0.8);
+    transform: scale(1.05);
+}
+
+/* result section */
+.result-section{
+    min-height: 100vh;
+    padding: 100px 20px;
+    text-align: center;
+    background-color: rgba(0,0,0,0.5);
+}
+.hidden{
+    display: none;
+}
+.info-title{
+    font-size: 28px;
+    margin-bottom: 60px;
+    color: #cccccc;
+    font-family: 'Cinzel', serif;
+}
+.tarot-wrap{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+.card-3d{
+    perspective: 1000px;
+    width: 300px;
+    height: 500px;
+}
+.tarot-card{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 1.5s;
+    transform-style: preserve-3d;
+}
+.tarot-card.flipped{
+    transform: rotateY(180deg);
+}
+.card-back, .card-front{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #d0b133;
+    box-shadow: 0 0 20px rgba(208, 177, 51, 0.5);
+}
+.card-back img, .card-front img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.card-front{
+    transform: rotateY(180deg);
+}
+.prediction-cont{
+    max-width: 450px;
+    text-align: left;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    background: rgba(11, 11, 21, 0.8);
+    border: 1px solid #d0b133;
+}
+#card-name{
+    font-size: 20px;
+    color: #d0b133;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+.separate{
+    color: #d0b133;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+.prediction-cont p{
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.8;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    margin-top: 10px;
+}
+#card-text{
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+#card-desc, #card-text{
+    font-family: 'montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* info and about sections */
+.info-section, .about-section{
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #0b0b15;
+}
+.about-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+.about-card{
+    text-align: center;
+    width: 300px;
+}
+.about-card h3{
+    color: #cccccc;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+.about-card p{
+    color: #cccccc;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 10px;
+}
+.ball-img{
+    width: 180px;
+    filter: drop-shadow(0 0 10px #d0b133);
+    animation: float 3s ease-in-out infinite;
+}
+.table{
+    margin-top: 60px;
+    text-align: center;
+    padding: 0 20px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.table h3{
+    color: #cccccc;
+    font-size: 24px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.table p{
+    color: #cccccc;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+.mystic-table{
+    width: 100%;
+    border-collapse: collapse;
+    color: #cccccc;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+}
+.mystic-table th{
+    color: #d0b133;
+    text-align: center;
+    font-weight: 600;
+    padding: 15px;
+    font-family: 'Cinzel', serif;
+    border: 2px solid rgba(208, 177, 51, 0.5);
+    text-transform: uppercase;
+}
+.mystic-table td{
+    padding: 15px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 300;
+    text-align: center;
+}
+.mystic-table tr:hover{
+    background-color: rgba(208, 177, 51, 0.05);
+}
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* footer section */
+.main-footer{
+    padding: 30px 20px;
+    background-color: #05050a;
+    border-top: 1px solid #d0b133;
+}
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+.footer-logo{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-self: flex-start;
+}
+.footer-icon{
+    width: 50px;
+    height: 50px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.footer-icon:hover{
+    filter: drop-shadow(0 0 10px #a9a9a9);
+    transform: scale(1.1);
+}
+.logo-text h2{
+    margin: 0;
+    color: white;
+    font-size: 24px;
+}
+.logo-text span{
+    color: #d0b133;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+.footer-content{
+    text-align: right;
+}
+.social-links{
+    display: flex;
+    gap: 20px;
+    justify-self: end;
+}
+.social-btn{
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+.social-icon{
+    width: 30px;
+    height: 30px;
+    color: #d0b133;
+    object-fit: contain;
+    cursor: pointer;
+    filter: invert(1) drop-shadow(0 0 10px #d0b133);
+    transition: 0.3s;
+}
+.social-btn:hover{
+    transform: translateY(-5px);
+    filter: brightness(1.3);
+}
+.footer-text{
+    justify-self: center;
+    text-align: center;
+}
+.footer-text p{
+    color: white;
+    margin: 0;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* responsive */
+@media screen and (max-width: 800px){
+    .home-content h1{
+        font-size: 30px;
+    }
+    .about-container{
+        flex-direction: column;
+    }
+    .footer-container{
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+    .social-links{
+        justify-content: center;
+    }
+    .footer-logo{
+        justify-content: center;
+    }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mystic Tarot</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="background"></div>
+        <header class="main-header">
+            <div class="logo">MysticTarot</div>
+            <div class="menu" id="menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </header>
+        <div class="sidebar" id="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#tarot" class="nav-link">What is tarot?</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="overlay" id="overlay"></div>
+        <section id="home" class="home-section">
+            <div class="home-content">
+                <h1>What do the stars say today?</h1>
+                <h2>The magic of numbers will reveal your fate</h2>
+                <div class="date-list">
+                    <h3>Enter your birth date</h3>
+                    <form id="tarot-form" action="https://www.w3schools.com/action_page.php" method="get">
+                    <div class="select">
+                        <select id="month-input" name="month" class="mystic-select" required>
+                            <option disabled selected>Month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        
+                        <select id="day-input" name="day" class="mystic-select" required>
+                            <option value="" disabled selected>Day</option>
+                        </select>
+                        
+                        <select id="year-input" name="year" class="mystic-select" required>
+                            <option value="" disabled selected>Year</option>
+                        </select>
+                        </div>
+                    <button type="submit" id="reveal-btn" class="main-btn">Reveal my card</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section id="result" class="result-section hidden">
+            <div class="container">
+                <h2 class="info-title">Your fate</h2>
+                <div class="tarot-wrap">
+                    <div class="card-3d">
+                        <div class="tarot-card" id="tarot-card-main">
+                            <div class="card-back">
+                                <img src="images/tarot_back.jpg" alt="Tarot Back">
+                            </div>
+                            <div class="card-front">
+                                <img id="card-image" src="" alt="Tarot Front">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="prediction-cont">
+                        <h3 id="card-name">The wheel</h3>
+                        <div class="separate">★</div>
+                        <p id="card-text">...</p>
+                        <p id="card-desc">...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="tarot" class="info-section">
+            <div class="container">
+                <h2 class="info-title">What is tarot?</h2>
+                <div class="about-container">
+                    <div class="about-card">
+                        <h3>A tool for reflection and guidance</h3>
+                        <p>Tarot is not about predicting a fixed future. It is a deck of 78 cards that acts as a psychological mirror. It helps you connect with your intuition and understand your subconscious thoughts.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Major Arcana</h3>
+                        <p>These are 22 cards respresenting big life lessons and karmic influences. Our calculator uses these to find your main energy.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>Minor Arcana</h3>
+                        <p>These 56 cards represent day-to-day events, emotions and struggles. Together with Major Arcana, they create a full picture of human life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="info-title">About Mystic Tarot</h2>
+                <div class="about-container">
+                    <div class="about-card">
+                        <h3>Numerology</h3>
+                        <p>We calculate your unique code by adding up the digits of your birth date. It's pure math mixed with ancient symbolism.</p>
+                    </div>
+                    <div class="image">
+                        <img src="images/magic-ball.png" alt="Magic ball" class="ball-img">
+                    </div>
+                    <div class="about-card">
+                        <h3>Archetypes</h3>
+                        <p>Each card is an archetype. By knowing your card of the day, you can understand which "role" plays the main part in your life today.</p>
+                    </div>
+                </div>
+                <div class="table">
+                    <h3>Numerology Guide</h3>
+                    <p>What your sum says about your path</p>
+                    <table class="mystic-table">
+                        <thead>
+                            <tr>
+                                <th><b>Number Range</b></th>
+                                <th><b>Meaning</b></th>
+                                <th><b>Element</b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1-7</td>
+                                <td>Personal Growth</td>
+                                <td>Fire/Earth</td>
+                            </tr>
+                            <tr>
+                                <td>8-14</td>
+                                <td>Karma & Balance</td>
+                                <td>Air/Water</td>
+                            </tr>
+                            <tr>
+                                <td>15-22</td>
+                                <td>Spiritual Path</td>
+                                <td>Ether</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </section>
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <img src="images/moon.png" alt="Moon" class="footer-icon">
+                    <div class="logo-text">
+                    <h2>Mystic</h2>
+                    <span>Tarot</span>
+                    </div>
+                </div>
+                <div class="footer-text">
+                        <p>© 2025 Mystic Tarot</p>
+                </div>
+                <div class="footer-content">
+                    <div class="social-links">
+                        <a href="#" class="social-btn">
+                            <img src="images/facebook-app-symbol.png" alt="Facebook" class="social-icon">
+                        </a>
+                        <a href="#" class="social-btn">
+                            <img src="images/pinterest-logo.png" alt="Pinterest" class="social-icon">
+                        </a>
+                        <a href="#" class="social-btn">
+                            <img src="images/instagram.png" alt="Instagram" class="social-icon">
+                        </a>
+                    </div>
+            </div>
+            </div>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
